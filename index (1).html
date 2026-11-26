@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Small Wins Club: pep talks and a daily small-wins tally.">
+<title>Small Wins Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Layout: one tall column of pink "bands"; giant type up top, then a pep-talk card, a win tally, a 3-step method, and a looping affirmation ribbon. */
+:root {
+  --bg: #fff1f6;
+  --surface: #ffe1ed;
+  --ink: #3a0f24;
+  --muted: #86475f;
+  --accent: #ff2e88;
+  --accent-soft: #ffb3d1;
+  --on-accent: #ffffff;
+  --line: #f6c4d8;
+  --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 22px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d0912; --surface: #2e1020; --ink: #ffe4ef; --muted: #d394ae;
+    --accent: #ff5aa5; --accent-soft: #7a2450; --on-accent: #1d0912; --line: #4a1a33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d0912; --surface: #2e1020; --ink: #ffe4ef; --muted: #d394ae;
+  --accent: #ff5aa5; --accent-soft: #7a2450; --on-accent: #1d0912; --line: #4a1a33;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+.eyebrow { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+/* Hero */
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+  padding-bottom: 3.5rem;
+  position: relative; overflow: hidden;
+}
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 3.5rem; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: .5rem; }
+.logo-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.nav a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--accent); }
+.hero h1 {
+  font-size: clamp(2.8rem, 9vw, 7.4rem); line-height: 0.92; font-weight: 800; max-width: 12ch;
+}
+.hero h1 .word { display: inline-block; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-sub { margin-top: 1.6rem; max-width: 46ch; font-size: 1.15rem; color: var(--muted); }
+.hero-cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn {
+  font: 600 1rem var(--font-body); border: 0; cursor: pointer; border-radius: 999px;
+  padding: .9rem 1.5rem; background: var(--accent); color: var(--on-accent);
+  text-decoration: none; display: inline-flex; align-items: center; gap: .5rem;
+  transition: transform .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.blob {
+  position: absolute; right: -120px; top: 60px; width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--accent-soft), transparent 70%);
+  z-index: -1; pointer-events: none;
+}
+
+/* Ribbon */
+.ribbon { background: var(--accent); color: var(--on-accent); overflow: hidden; padding-block: .9rem; }
+.ribbon-track { display: flex; gap: 2.5rem; width: max-content; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; white-space: nowrap; }
+.ribbon-track span::after { content: "✦"; margin-left: 2.5rem; font-size: 1rem; vertical-align: middle; }
+
+/* Sections */
+section.band { padding-block: 5rem; }
+.section-head { display: grid; gap: .6rem; margin-bottom: 2.2rem; }
+.section-head h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; }
+.section-head p { color: var(--muted); max-width: 52ch; }
+
+/* Pep talk */
+.pep {
+  background: var(--surface); border-radius: var(--r); padding: clamp(1.6rem, 5vw, 3.2rem);
+  display: grid; gap: 1.6rem;
+}
+.pep-quote { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.12; min-height: 3.4em; }
+.pep-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.pep-count { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+
+/* Tally */
+.tally { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2.5rem; align-items: start; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chip {
+  font: 500 .98rem var(--font-body); color: var(--ink); background: transparent; cursor: pointer;
+  border: 2px solid var(--line); border-radius: 999px; padding: .6rem 1.05rem;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.add { display: flex; gap: .6rem; margin-top: 1.2rem; flex-wrap: wrap; }
+.add input {
+  flex: 1 1 220px; min-width: 0; font: 500 1rem var(--font-body); color: var(--ink);
+  background: var(--surface); border: 2px solid transparent; border-radius: 999px; padding: .8rem 1.2rem;
+}
+.add input:focus { outline: none; border-color: var(--accent); }
+.add input::placeholder { color: var(--muted); }
+.meter { text-align: center; display: grid; justify-items: center; gap: .8rem; }
+.meter svg { width: 200px; height: 200px; max-width: 100%; }
+.meter .track { stroke: var(--line); }
+.meter .fill { stroke: var(--accent); transition: stroke-dashoffset .6s cubic-bezier(.2,.9,.3,1.2); }
+.meter-num { font-family: var(--font-display); font-weight: 800; font-size: 3.4rem; fill: var(--ink); }
+.meter-of { font-size: .95rem; fill: var(--muted); font-family: var(--font-body); }
+.meter-msg { font-weight: 600; min-height: 1.6em; }
+.reset { background: none; border: 0; color: var(--muted); font: 500 .9rem var(--font-body); cursor: pointer; text-decoration: underline; }
+
+/* Method */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.step { border-top: 3px solid var(--accent); padding-top: 1.2rem; display: grid; gap: .6rem; }
+.step-n { font-family: var(--font-display); font-weight: 800; font-size: 3rem; line-height: 1; color: var(--accent); }
+.step h3 { font-size: 1.5rem; }
+.step p { color: var(--muted); }
+
+/* Closer */
+.closer { background: var(--ink); color: var(--bg); border-radius: var(--r); padding: clamp(2rem, 6vw, 4rem); display: grid; gap: 1.4rem; }
+.closer h2 { font-size: clamp(2rem, 6vw, 4rem); line-height: .98; }
+.closer h2 em { font-style: normal; color: var(--accent); }
+.closer .btn { justify-self: start; }
+footer { padding-block: 2.5rem 3rem; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .tally { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  section.band { padding-block: 3.5rem; }
+  .blob { width: 280px; height: 280px; right: -110px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <span class="logo"><span class="logo-dot"></span>Small Wins Club</span>
+      <a href="#tally">Log a win</a>
+    </nav>
+    <h1 id="headline"><span class="word">You</span> <span class="word">don't</span> <span class="word">need</span> <span class="word">a</span> <span class="word">big</span> <span class="word">day.</span> <span class="word">You</span> <span class="word">need</span> <span class="word">a</span> <em class="word">small</em> <em class="word">win.</em></h1>
+    <p class="hero-sub">Motivation follows action, not the other way round. Do one tiny thing, count it, and let the next one feel easier.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#tally">Start my tally</a>
+      <a class="btn ghost" href="#pep">Give me a pep talk</a>
+    </div>
+  </div>
+</header>
+
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track" id="ribbon">
+    <span>Done beats perfect</span><span>Tiny steps count</span><span>You showed up</span><span>Progress is pink</span><span>Again tomorrow</span>
+    <span>Done beats perfect</span><span>Tiny steps count</span><span>You showed up</span><span>Progress is pink</span><span>Again tomorrow</span>
+  </div>
+</div>
+
+<main>
+  <section class="band" id="pep">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Pep talk</span>
+        <h2>A few words for right now</h2>
+      </div>
+      <div class="pep reveal">
+        <p class="pep-quote" id="quote" aria-live="polite">Start so small it feels silly. Silly is still moving.</p>
+        <div class="pep-row">
+          <span class="pep-count" id="quoteCount">1 / 12</span>
+          <button class="btn" id="nextQuote" type="button">Another one</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tally">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Today's tally</span>
+        <h2>Five small wins make a good day</h2>
+        <p>Tap anything you've already done today, or add your own. Your tally stays in this browser only.</p>
+      </div>
+      <div class="tally">
+        <div class="reveal">
+          <div class="chips" id="chips"></div>
+          <form class="add" id="addForm">
+            <label for="winInput" class="sr" hidden>Add your own win</label>
+            <input id="winInput" type="text" maxlength="40" placeholder="Add your own, e.g. stretched for 2 min" autocomplete="off">
+            <button class="btn" type="submit">Add win</button>
+          </form>
+        </div>
+        <div class="meter reveal">
+          <svg viewBox="0 0 200 200" role="img" aria-labelledby="meterLabel">
+            <title id="meterLabel">Wins logged today</title>
+            <circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="16"></circle>
+            <circle class="fill" id="ring" cx="100" cy="100" r="84" fill="none" stroke-width="16" stroke-linecap="round"
+              transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="527.8"></circle>
+            <text class="meter-num" id="meterNum" x="100" y="108" text-anchor="middle">0</text>
+            <text class="meter-of" x="100" y="136" text-anchor="middle">of 5 today</text>
+          </svg>
+          <p class="meter-msg" id="meterMsg">Pick one easy win to begin.</p>
+          <button class="reset" id="reset" type="button">Start today over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The two-minute method</span>
+        <h2>How to get unstuck</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="step-n">1</span><h3>Pick</h3><p>Choose the one task you keep putting off. Just one.</p></div>
+        <div class="step reveal"><span class="step-n">2</span><h3>Shrink</h3><p>Cut it down until it takes two minutes. "Write the report" becomes "write the title".</p></div>
+        <div class="step reveal"><span class="step-n">3</span><h3>Start</h3><p>Set a timer and do only that. If you keep going, great. If not, it still counts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="closer reveal">
+        <h2>Tomorrow, you only need <em>one more.</em></h2>
+        <p>Come back, tap a win, keep the streak gentle.</p>
+        <a class="btn" href="#tally">Back to my tally</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Small Wins Club · an example motivational page</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  /* ---------- Pep talk ---------- */
+  const quotes = [
+    "Start so small it feels silly. Silly is still moving.",
+    "You don't have to feel ready. You just have to begin.",
+    "Rest is part of the plan, not a break from it.",
+    "A slow yes to yourself beats a fast no.",
+    "The hard part is the first minute. You can do one minute.",
+    "Some days the win is getting out of bed. That counts.",
+    "You've survived every bad day so far. Your record is perfect.",
+    "Make it easy, then make it a habit.",
+    "Nobody else needs to see the progress for it to be real.",
+    "Be the friend to yourself you'd be to anyone else.",
+    "Unfinished is fine. Untouched is the only thing to fix.",
+    "Small and steady will quietly outrun big and once."
+  ];
+  let qi = 0;
+  const qEl = document.getElementById("quote");
+  const qCount = document.getElementById("quoteCount");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("nextQuote").addEventListener("click", () => {
+    qi = (qi + 1) % quotes.length;
+    const swap = () => { qEl.textContent = quotes[qi]; qCount.textContent = `${qi + 1} / ${quotes.length}`; };
+    if (reduce || !window.gsap) return swap();
+    gsap.to(qEl, { y: -12, opacity: 0, duration: .2, ease: "power2.in", onComplete: () => {
+      swap();
+      gsap.fromTo(qEl, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: "back.out(2)" });
+    }});
+  });
+
+  /* ---------- Tally (per-viewer, browser storage) ---------- */
+  const GOAL = 5, CIRC = 2 * Math.PI * 84;
+  const today = new Date().toISOString().slice(0, 10);
+  const defaults = ["Drank a glass of water", "Made my bed", "Sent that email", "Went for a walk", "Ate something green", "Said no to something", "Tidied one surface", "Texted a friend"];
+  let state = { day: today, custom: [], done: [] };
+  try {
+    const saved = JSON.parse(localStorage.getItem("small-wins") || "null");
+    if (saved && saved.day === today) state = saved;
+    else if (saved) state.custom = saved.custom || [];
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem("small-wins", JSON.stringify(state)); } catch (e) {} };
+
+  const chips = document.getElementById("chips");
+  const ring = document.getElementById("ring");
+  const num = document.getElementById("meterNum");
+  const msg = document.getElementById("meterMsg");
+  const messages = ["Pick one easy win to begin.", "One down. That's how it starts.", "Two! You're warming up.", "Three. Look at you go.", "Four. One more for a full ring.", "Five wins. That's a good day. 🎀"];
+
+  function render(animate) {
+    chips.innerHTML = "";
+    [...defaults, ...state.custom].forEach(label => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = label;
+      b.setAttribute("aria-pressed", state.done.includes(label));
+      b.addEventListener("click", () => toggle(label, b));
+      chips.appendChild(b);
+    });
+    updateMeter(animate);
+  }
+  function updateMeter(pop) {
+    const n = state.done.length;
+    ring.style.strokeDashoffset = CIRC * (1 - Math.min(n, GOAL) / GOAL);
+    num.textContent = n;
+    msg.textContent = n > GOAL ? `${n} wins. You're on a roll.` : messages[n];
+    if (pop && !reduce && window.gsap) gsap.fromTo(num, { scale: 1.35, transformOrigin: "50% 50%" }, { scale: 1, duration: .5, ease: "elastic.out(1, .4)" });
+  }
+  function toggle(label, el) {
+    const i = state.done.indexOf(label);
+    if (i >= 0) state.done.splice(i, 1); else state.done.push(label);
+    el.setAttribute("aria-pressed", i < 0);
+    if (i < 0 && !reduce && window.gsap) gsap.fromTo(el, { scale: .9 }, { scale: 1, duration: .4, ease: "back.out(3)" });
+    save(); updateMeter(true);
+  }
+  document.getElementById("addForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const input = document.getElementById("winInput");
+    const v = input.value.trim();
+    if (!v) return;
+    if (!defaults.includes(v) && !state.custom.includes(v)) state.custom.push(v);
+    if (!state.done.includes(v)) state.done.push(v);
+    input.value = ""; save(); render(true);
+  });
+  document.getElementById("reset").addEventListener("click", () => { state.done = []; save(); render(false); });
+  render(false);
+
+  /* ---------- Motion (GSAP) ---------- */
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.from("#headline .word", { yPercent: 60, opacity: 0, rotate: 4, duration: .8, ease: "power4.out", stagger: .06 });
+    gsap.from(".hero-sub, .hero-cta", { y: 20, opacity: 0, duration: .7, delay: .55, stagger: .12, ease: "power3.out" });
+    gsap.to(".blob", { x: -40, y: 30, scale: 1.12, duration: 6, repeat: -1, yoyo: true, ease: "sine.inOut" });
+
+    const track = document.getElementById("ribbon");
+    gsap.to(track, { xPercent: -50, duration: 22, ease: "none", repeat: -1 });
+
+    gsap.utils.toArray(".reveal").forEach(el => {
+      gsap.from(el, { y: 36, opacity: 0, duration: .8, ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    });
+  });
+})();
+</script>
+</body>
+</html>
